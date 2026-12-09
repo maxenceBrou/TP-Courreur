@@ -8,7 +8,17 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 public class Courses {
-    public ArrayList<Coureur> courses = new ArrayList<>();
+    public ArrayList<Coureur> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(ArrayList<Coureur> courses) {
+        this.courses = courses;
+    }
+
+    private ArrayList<Coureur> courses = new ArrayList<>();
+
+
 
     public Courses() throws IOException {
         BufferedReader bR;
@@ -29,7 +39,7 @@ public class Courses {
                     coureur.setNom(sa[1].trim().toUpperCase());
                     coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase());
                     coureur.setTemps(Integer.parseInt(sa[4]));
-                    this.courses.add(coureur);
+                    courses.add(coureur);
                 }
             }
         }
