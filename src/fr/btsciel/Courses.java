@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Courses {
     public ArrayList<Coureur> getCourses() {
@@ -24,7 +25,7 @@ public class Courses {
         BufferedReader bR;
         String s;
         String[] sa;
-        Path path = Paths.get("C:\\Users\\mbrou\\IdeaProjects\\TP-Courreur\\course.txt");
+        Path path = Paths.get("course.txt");
         bR = Files.newBufferedReader(path);
         while (bR.ready()) {
             s = bR.readLine();
@@ -37,11 +38,15 @@ public class Courses {
                     coureur.setGenre(genre);
                     coureur.setCategorie(c);
                     coureur.setNom(sa[1].trim().toUpperCase());
-                    coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase());
+                    coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].toLowerCase());
                     coureur.setTemps(Integer.parseInt(sa[4]));
-                    courses.add(coureur);
+                    this.courses.add(coureur);
                 }
             }
         }
+    }
+
+    public void getSortGenre(){
+        this.courses.sort(Comparator.comparing(Coureur::getGenre));
     }
 }
