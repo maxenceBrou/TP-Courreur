@@ -1,15 +1,17 @@
 package fr.btsciel;
 
+import java.time.LocalTime;
+
 public class Coureur extends Personne {
     private Categorie categorie;
-    private int Temps;
+    private LocalTime Temps;
 
 
     // Constructors
     public Coureur() {
     }
 
-    public Coureur(String nom, String prenom, Genre genre, Categorie categorie, int temps) {
+    public Coureur(String nom, String prenom, Genre genre, Categorie categorie, LocalTime temps) {
         super(nom, prenom, genre);
         this.setCategorie(categorie);
         this.setTemps(temps);
@@ -24,11 +26,11 @@ public class Coureur extends Personne {
         return this.categorie = categorie;
     }
 
-    public int getTemps() {
+    public LocalTime getTemps() {
         return Temps;
     }
 
-    public int setTemps(int temps) {
+    public LocalTime setTemps(LocalTime temps) {
         return this.Temps = temps;
     }
 }
