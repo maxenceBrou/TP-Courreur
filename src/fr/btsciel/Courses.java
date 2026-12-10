@@ -1,10 +1,13 @@
 package fr.btsciel;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -46,6 +49,15 @@ public class Courses {
             }
         }
         bR.close();
+    }
+    public Courses(String genre, String nom, String prenom, String classement, String temps) throws IOException{
+        Path path = Paths.get("course.txt");
+        BufferedWriter bW = Files.newBufferedWriter(path, Charset.defaultCharset() ,StandardOpenOption.APPEND);
+        String[] coureur = {genre, nom, prenom, classement, temps};
+        String ecriture = String.join(", ", coureur);
+        bW.newLine();
+        bW.write(ecriture);
+        bW.close();
     }
 
     public void sortSurname(){
