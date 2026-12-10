@@ -8,20 +8,28 @@ import java.util.Iterator;
 
 
 public class Ihm {
+
+    public static Courses coureurs;
+
+
     public static void main(String[] args) {
-
-        try {
-
-            Courses coureurs = new Courses();
-            coureurs.getSortGenre();
-            for(Coureur c : coureurs.getCourses()){
-                System.out.println( c.getGenre() + " " + c.getNom() + " " +  c.getPrenom() + " " +
-                        c.getCategorie() + " " + c.getTemps());
+            try {
+                coureurs = new Courses();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+
+
+        coureurs.sortGenre();
+        lister();
         // for (Coureur coureurs :)
 
+    }
+
+    public static void lister (){
+        for(Coureur c : coureurs.getCourses()){
+            System.out.println( c.getGenre() + " " + c.getNom() + " " +  c.getPrenom() + " " +
+                    c.getCategorie() + " " + c.getTemps());
+        }
     }
 }

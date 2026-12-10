@@ -46,7 +46,7 @@ public class Courses {
         }
     }
 
-    public void getSortGenre(){
+    public void sortGenre(){
         this.courses.sort(Comparator.comparing(Coureur::getGenre));
     }
 }
