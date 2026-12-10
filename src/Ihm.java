@@ -1,3 +1,4 @@
+import clavier.In;
 import fr.btsciel.Coureur;
 import fr.btsciel.Courses;
 import fr.btsciel.Genre;
@@ -32,27 +33,27 @@ public class Ihm {
             System.out.println("[10] Sauvegarder la liste des coureurs");
             switch (In.readInteger()) {
                 case 1:
-                    coureurs.sortNom();
+                    coureurs.sortName();
                     lister();
                     break;
                 case 2:
-                    gestion.sortCapitale();
+                    coureurs.sortNameReversed();
                     lister();
                     break;
                 case 3:
-                    gestion.sortNbrHabitant();
+                    coureurs.sortSurname();
                     lister();
                     break;
                 case 4:
-                    gestion.sortSuperficie();
+                    coureurs.sortSurnameReversed();
                     lister();
                     break;
                 case 5:
-                    gestion.sortAnneeAdhesion();
+                    coureurs.sortCategorie();
                     lister();
                     break;
                 case 6:
-                    gestion.sortDensite();
+                    coureurs.sortCategorieReversed();
                     lister();
                     break;
                 case 7:
@@ -75,12 +76,12 @@ public class Ihm {
             }
 
 
-        }
+        } while(true);
     }
     public static void lister (){
         for(Coureur c : coureurs.getCourses()){
-            System.out.println( c.getGenre() + " " + c.getNom() + " " +  c.getPrenom() + " " +
-                    c.getCategorie() + " " + c.getTemps());
+            System.out.println( c.getGenre() + "\t" + c.getNom() + "\t" +  c.getPrenom() + "\t" +
+                    c.getCategorie() + "\t" + c.getTemps());
         }
     }
 }

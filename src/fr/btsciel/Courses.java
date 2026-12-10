@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -39,17 +40,38 @@ public class Courses {
                     coureur.setCategorie(c);
                     coureur.setNom(sa[1].trim().toUpperCase());
                     coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].toLowerCase());
-                    coureur.setTemps(Integer.parseInt(sa[4]));
+                    coureur.setTemps(LocalTime.parse(sa[4]));
                     this.courses.add(coureur);
                 }
             }
         }
     }
 
+    public void sortSurname(){
+        this.courses.sort(Comparator.comparing(Coureur::getPrenom));
+    }
+    public void sortSurnameReversed(){
+        this.courses.sort(Comparator.comparing(Coureur::getPrenom).reversed());
+    }
+
+
+    public void sortName(){
+        this.courses.sort(Comparator.comparing(Coureur::getNom));
+    }
+    public void sortNameReversed(){
+        this.courses.sort(Comparator.comparing(Coureur::getNom).reversed());
+    }
+
+
     public void sortGenre(){
         this.courses.sort(Comparator.comparing(Coureur::getGenre));
     }
+
+
     public void sortCategorie(){
         this.courses.sort(Comparator.comparing(Coureur::getCategorie));
+    }
+    public void sortCategorieReversed(){
+        this.courses.sort(Comparator.comparing(Coureur::getCategorie).reversed());
     }
 }
