@@ -55,7 +55,7 @@ public class Ihm {
                 case 6:
                     coureurs.sortCategorieReversed();
                     lister();
-                    break;
+                    break;/*
                 case 7:
                     gestion.sortNbrHabitant();
                     System.out.print("Le pays le plus peuplé est : " + gestion.pays[26].getNom() + " avec " + (gestion.pays[26].getNbrHabitant()) + " millions d'habitant");
@@ -72,7 +72,7 @@ public class Ihm {
                     break;
                 case 11:
                     System.out.printf("%s %.1f %s", "L'Union Européenne a une densité de: ", gestion.densiteTotal(), " habitants par km²\n");
-                    break;
+                    break;*/
             }
 
 

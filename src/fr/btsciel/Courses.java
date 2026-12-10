@@ -33,14 +33,14 @@ public class Courses {
             if (s != null) {
                 sa = s.split(",");
                 if (sa.length == 5) {
-                    Categorie c = Categorie.valueOf(sa[3]);
+                    Categorie c = Categorie.valueOf(sa[3].trim());
                     Genre genre = Genre.valueOf(sa[0]);
                     Coureur coureur = new Coureur();
                     coureur.setGenre(genre);
                     coureur.setCategorie(c);
                     coureur.setNom(sa[1].trim().toUpperCase());
                     coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].toLowerCase().trim());
-                    coureur.setTemps(LocalTime.parse(sa[4]));
+                    coureur.setTemps(LocalTime.ofSecondOfDay(Integer.parseInt(sa[4].trim())));
                     this.courses.add(coureur);
                 }
             }
