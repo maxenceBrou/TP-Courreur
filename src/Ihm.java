@@ -55,10 +55,10 @@ public class Ihm {
                 case 6:
                     coureurs.sortCategorieReversed();
                     lister();
-                    break;/*
-                case 7:
-                    gestion.sortNbrHabitant();
-                    System.out.print("Le pays le plus peuplé est : " + gestion.pays[26].getNom() + " avec " + (gestion.pays[26].getNbrHabitant()) + " millions d'habitant");
+                    break;
+       /*         case 7:
+
+                    System.out.print("Quel est votre genre :" + );
                     break;
                 case 8:
                     gestion.sortSuperficie();
@@ -83,5 +83,10 @@ public class Ihm {
             System.out.println( c.getGenre() + "\t" + c.getNom() + "\t" +  c.getPrenom() + "\t" +
                     c.getCategorie() + "\t" + c.getTemps());
         }
+    }
+    public static void writer(){
+        String genre = In.readString();
+        if(genre.)
+
     }
 }
