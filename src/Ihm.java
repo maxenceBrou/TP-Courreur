@@ -1,11 +1,12 @@
 import clavier.In;
+import fr.btsciel.Categorie;
 import fr.btsciel.Coureur;
 import fr.btsciel.Courses;
 import fr.btsciel.Genre;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.time.LocalTime;
+import java.util.*;
 
 
 public class Ihm {
@@ -56,37 +57,68 @@ public class Ihm {
                     coureurs.sortCategorieReversed();
                     lister();
                     break;
-       /*         case 7:
+                case 7:
+                    writer();
+                    break;
 
-                    System.out.print("Quel est votre genre :" + );
-                    break;
-                case 8:
-                    gestion.sortSuperficie();
-                    System.out.println("Le pays avec la plus grande superficie est: " + gestion.pays[26].getNom() + " avec " + gestion.pays[26].getSuperficie() + " km²");
-                    break;
-                case 9:
-                    System.out.println("L'Union Européenne a une superficie totale de: " + gestion.superficieTotal() + " km²");
-                    break;
-                case 10:
-                    System.out.printf("%s %.2f %s", "L'Union Européenne a une population totale de: ", gestion.habitantTotal(), " millions d'habitants\n");
-                    break;
-                case 11:
-                    System.out.printf("%s %.1f %s", "L'Union Européenne a une densité de: ", gestion.densiteTotal(), " habitants par km²\n");
-                    break;*/
             }
 
 
-        } while(true);
+        } while (true);
     }
-    public static void lister (){
-        for(Coureur c : coureurs.getCourses()){
-            System.out.println( c.getGenre() + "\t" + c.getNom() + "\t" +  c.getPrenom() + "\t" +
+
+    /**
+     * lister Method to output all of the data
+     * One runner on each row
+     */
+    public static void lister() {
+        for (Coureur c : coureurs.getCourses()) {
+            System.out.println(c.getGenre() + "\t" + c.getNom() + "\t" + c.getPrenom() + "\t" +
                     c.getCategorie() + "\t" + c.getTemps());
         }
     }
-    public static void writer(){
-        String genre = In.readString();
-        if(genre.)
 
+    /**
+     * writer Method creating a Coureur object, with properly formatted data
+     * then calling Courses(Coureur coureur) Constructor to the new runner to a new line in the .txt file
+     */
+    public static void writer() {
+        Coureur coureur =  new Coureur();
+        System.out.println("1 pour Homme | 2 pour Femme");
+        int choix;
+        choix = In.readInteger();
+        switch (choix) {
+            case 1:
+                coureur.setGenre(Genre.M);
+                break;
+            case 2:
+                coureur.setGenre(Genre.F);
+                break;
+        }
+
+        System.out.println("Rentrer le nom du coureur");
+        String nom = In.readString().toUpperCase().trim();
+        coureur.setNom(nom);
+
+        System.out.println("Saisir le prénom du coureur");
+        String prenom = In.readString().toLowerCase().trim();
+        prenom = prenom.substring(0, 1).toUpperCase() + prenom.substring(1);
+        coureur.setPrenom(prenom);
+
+        System.out.println("Saisir la categorie du coureur \n[1] Elite_1\n[2] Elite_2\n" +
+                "[3] M1\n[4] M2\n[5] M3\n[6] M4\n[7] M5\n[8] M6\n[9] M7\n[10] M8\n[11] M9");
+        choix = In.readInteger();
+        ArrayList<Categorie> cat = new ArrayList<>(Arrays.asList(Categorie.values()));
+        coureur.setCategorie(cat.get(choix-1));
+
+        System.out.println("Saisir le temps du coureur en seconde");
+        int duree = In.readInteger();
+        coureur.setTemps(LocalTime.ofSecondOfDay(duree));
+        try {
+            new Courses(coureur);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
+
 }

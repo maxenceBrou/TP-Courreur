@@ -23,8 +23,11 @@ public class Courses {
 
     private ArrayList<Coureur> courses = new ArrayList<>();
 
-
-
+     /** Reader Constructor, which extracts data from the "courses.txt" file,
+     - Read line by line, one line equals one coureur
+     - Split the datas regarding each coureur
+     - Store everything in the getCourses ArrayList
+      */
     public Courses() throws IOException {
         BufferedReader bR;
         String s;
@@ -50,11 +53,17 @@ public class Courses {
         }
         bR.close();
     }
-    public Courses(String genre, String nom, String prenom, String classement, String temps) throws IOException{
+
+    /** Writing Constructor, format error should be treated in the Main Class before entering the method
+     - Adds a new line for each coureur
+     - Information are stored this way : Genre, NAME, FirstName, Categorie, Duree
+
+     */
+    public Courses(Coureur coureur) throws IOException{
         Path path = Paths.get("course.txt");
         BufferedWriter bW = Files.newBufferedWriter(path, Charset.defaultCharset() ,StandardOpenOption.APPEND);
-        String[] coureur = {genre, nom, prenom, classement, temps};
-        String ecriture = String.join(", ", coureur);
+        String ecriture = coureur.getGenre().toString() + ", " + coureur.getNom() + ", " +
+                coureur.getPrenom() + ", " + coureur.getCategorie().toString() + ", " + coureur.getTemps().toSecondOfDay();
         bW.newLine();
         bW.write(ecriture);
         bW.close();
