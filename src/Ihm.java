@@ -20,6 +20,7 @@ public class Ihm {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        boolean flag = true;
         do {
             System.out.println("Menu d'affichage des coureurs:");
             System.out.println("[1] Liste des coureus par ordre alphabétique de leur nom");
@@ -32,6 +33,7 @@ public class Ihm {
             System.out.println("[8] Supprimer un coureur");
             System.out.println("[9] Modifier un coureur");
             System.out.println("[10] Sauvegarder la liste des coureurs");
+            System.out.println("Appuyer sur une autre touche pour quitter le programme");
             switch (In.readInteger()) {
                 case 1:
                     coureurs.sortName();
@@ -60,11 +62,16 @@ public class Ihm {
                 case 7:
                     writer();
                     break;
+                case 8:
 
+                    break;
+                default:
+                    flag = false;
+                    break;
             }
 
 
-        } while (true);
+        } while (flag);
     }
 
     /**
@@ -73,8 +80,8 @@ public class Ihm {
      */
     public static void lister() {
         for (Coureur c : coureurs.getCourses()) {
-            System.out.println(c.getGenre() + "\t" + c.getNom() + "\t" + c.getPrenom() + "\t" +
-                    c.getCategorie() + "\t" + c.getTemps());
+            System.out.printf("%-3s %-15s %-15s %-8s %s \n", c.getGenre() , c.getNom(), c.getPrenom(),
+                    c.getCategorie(), c.getTemps());
         }
     }
 
@@ -115,7 +122,7 @@ public class Ihm {
         int duree = In.readInteger();
         coureur.setTemps(LocalTime.ofSecondOfDay(duree));
         try {
-            new Courses(coureur);
+            coureurs.addCoureur(coureur);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

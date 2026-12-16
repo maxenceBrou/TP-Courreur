@@ -7,11 +7,12 @@ import java.util.Enumeration;
 /**
  * @version 1.0
  * Coureur Class, used to create Coureur objects
+ * Gives a unique ID to each coureur
  */
 public class Coureur extends Personne {
     private Categorie categorie;
     private LocalTime Temps;
-
+    private int coureurID;
 
     /** Empty Constructor
      *
@@ -27,10 +28,11 @@ public class Coureur extends Personne {
      * @param categorie
      * @param temps
      */
-    public Coureur(String nom, String prenom, Genre genre, Categorie categorie, LocalTime temps) {
+    public Coureur(String nom, String prenom, Genre genre, Categorie categorie, LocalTime temps, int coureurID) {
         super(nom, prenom, genre);
         this.setCategorie(categorie);
         this.setTemps(temps);
+        this.setCoureurID(coureurID);
     }
 
     /** Categorie Getter
@@ -64,6 +66,13 @@ public class Coureur extends Personne {
      */
     public LocalTime setTemps(LocalTime temps) {
         return this.Temps = temps;
+    }
+
+    public int getCoureurID() {
+        return this.coureurID;
+    }
+    public void setCoureurID(int ID) {
+        this.coureurID = ID;
     }
 
 

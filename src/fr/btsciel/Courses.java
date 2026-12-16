@@ -34,6 +34,7 @@ public class Courses {
         String[] sa;
         Path path = Paths.get("course.txt");
         bR = Files.newBufferedReader(path);
+        int i =0;
         while (bR.ready()) {
             s = bR.readLine();
             if (s != null) {
@@ -47,19 +48,21 @@ public class Courses {
                     coureur.setNom(sa[1].trim().toUpperCase());
                     coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].toLowerCase().trim());
                     coureur.setTemps(LocalTime.ofSecondOfDay(Integer.parseInt(sa[4].trim())));
+                    coureur.setCoureurID(i);
                     this.courses.add(coureur);
                 }
             }
+            i++;
         }
         bR.close();
     }
 
-    /** Writing Constructor, format error should be treated in the Main Class before entering the method
+    /** Add coureur method, format error should be treated in the Main Class before entering the method
      - Adds a new line for each coureur
      - Information are stored this way : Genre, NAME, FirstName, Categorie, Duree
 
      */
-    public Courses(Coureur coureur) throws IOException{
+    public void addCoureur(Coureur coureur) throws IOException{
         Path path = Paths.get("course.txt");
         BufferedWriter bW = Files.newBufferedWriter(path, Charset.defaultCharset() ,StandardOpenOption.APPEND);
         String ecriture = coureur.getGenre().toString() + ", " + coureur.getNom() + ", " +
