@@ -34,7 +34,7 @@ public class Courses {
         String[] sa;
         Path path = Paths.get("course.txt");
         bR = Files.newBufferedReader(path);
-        int i =0;
+        int i =1;
         while (bR.ready()) {
             s = bR.readLine();
             if (s != null) {
@@ -46,7 +46,7 @@ public class Courses {
                     coureur.setGenre(genre);
                     coureur.setCategorie(c);
                     coureur.setNom(sa[1].trim().toUpperCase());
-                    coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].toLowerCase().trim());
+                    coureur.setPrenom(sa[2].trim().substring(0, 1).toUpperCase()+ sa[2].substring(2).trim());
                     coureur.setTemps(LocalTime.ofSecondOfDay(Integer.parseInt(sa[4].trim())));
                     coureur.setCoureurID(i);
                     this.courses.add(coureur);
@@ -54,7 +54,6 @@ public class Courses {
             }
             i++;
         }
-        bR.close();
     }
 
     /** Add coureur method, format error should be treated in the Main Class before entering the method
@@ -62,41 +61,59 @@ public class Courses {
      - Information are stored this way : Genre, NAME, FirstName, Categorie, Duree
 
      */
+
+
     public void addCoureur(Coureur coureur) throws IOException{
-        Path path = Paths.get("course.txt");
-        BufferedWriter bW = Files.newBufferedWriter(path, Charset.defaultCharset() ,StandardOpenOption.APPEND);
-        String ecriture = coureur.getGenre().toString() + ", " + coureur.getNom() + ", " +
-                coureur.getPrenom() + ", " + coureur.getCategorie().toString() + ", " + coureur.getTemps().toSecondOfDay();
-        bW.newLine();
-        bW.write(ecriture);
-        bW.close();
+        this.getCourses().add(coureur);
     }
 
     public void sortSurname(){
         this.courses.sort(Comparator.comparing(Coureur::getPrenom));
     }
     public void sortSurnameReversed(){
-        this.courses.sort(Comparator.comparing(Coureur::getPrenom).reversed());
+        this.getCourses().sort(Comparator.comparing(Coureur::getPrenom).reversed());
     }
 
 
     public void sortName(){
-        this.courses.sort(Comparator.comparing(Coureur::getNom));
+        this.getCourses().sort(Comparator.comparing(Coureur::getNom));
     }
     public void sortNameReversed(){
-        this.courses.sort(Comparator.comparing(Coureur::getNom).reversed());
+        this.getCourses().sort(Comparator.comparing(Coureur::getNom).reversed());
     }
 
 
-    public void sortGenre(){
-        this.courses.sort(Comparator.comparing(Coureur::getGenre));
+    public void sortID(){
+        this.getCourses().sort(Comparator.comparing(Coureur::getCoureurID));
     }
 
 
     public void sortCategorie(){
-        this.courses.sort(Comparator.comparing(Coureur::getCategorie));
+        this.getCourses().sort(Comparator.comparing(Coureur::getCategorie));
     }
     public void sortCategorieReversed(){
-        this.courses.sort(Comparator.comparing(Coureur::getCategorie).reversed());
+        this.getCourses().sort(Comparator.comparing(Coureur::getCategorie).reversed());
+    }
+    public void deleteUser(int index){
+        sortID();
+        this.getCourses().remove((index - 1));
+        setCourses(this.getCourses());
+    }
+    public void modifyUser(int index) {
+        sortID();
+        this.getCourses().remove(index);
+        setCourses(this.getCourses());
+    }
+    public void saveData() throws IOException {
+        getCourses();
+        Path path = Paths.get("course.txt");
+        BufferedWriter bW = Files.newBufferedWriter(path, Charset.defaultCharset());
+        for(int i = 0; i < courses.size(); i++) {
+            String ecriture = courses.get(i).getGenre().toString() + ", " + courses.get(i).getNom() + ", " +
+                    courses.get(i).getPrenom() + ", " + courses.get(i).getCategorie().toString() + ", " + courses.get(i).getTemps().toSecondOfDay();
+            bW.write(ecriture);
+            bW.newLine();
+        }
+        bW.close();
     }
 }
